@@ -8,7 +8,9 @@ This pass covers the progression spells (66 in 0.2.1, 73 since 0.3.0) and their 
   Mana and time are as before.
 - **Bless on creatures.** A creature has none of the melee, ranged and magic damage stats Bless raises, all its hits go by one of its own
   (DamageMod: 0.3 for a conjured wolf). So only the 20% less damage taken reached it (measured: a cut hit of 20 did 16, a fire hit 19
-  instead of 24). A creature now gets 10% on its own stat as well. Fortune's critical chance still does nothing for creatures.
+  instead of 24). A creature now gets 10% on its own stat as well. Measured with that stat raised by 2, so that a tenth shows in whole points:
+  two skeletons 106 → 116 and 74 → 81 (10%), a conjured wolf 193 → 234 and 248 → 301 (21%: its bite counts the stat twice; its owner's own
+  blessing adds nothing). Fortune's critical chance still does nothing for creatures.
 - **The healing bonus** (HealingMod, 1 without anything) is 0.15 for each level of Healer and what healer gear says: with a level 25 staff on a
   server, a tier 4 healer chest took it from 1 to 1.96, the arms to 2.2, the tier 7 chest in place of the tier 4 one to 2.92, one level of
   Healer on top to 3.07. Healing Word then gave 242 and 255 instead of 83, Mass Healing Word 330 and 347 instead of 113, Healing Grove 61 and

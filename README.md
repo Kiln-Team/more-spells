@@ -33,7 +33,8 @@ keep their item IDs.
 - If the game can't tell the mod one of the three (staff, healing bonus, Intelligence), the other two still count, and `kiln.log` says which
   one is missing. The first heals of a session are in the log too, with what they were made of.
 - **Bless works on summoned creatures.** Conjure Animals' wolves and other creatures on your side already took 20% less damage while blessed,
-  but their own hits gained nothing, and nothing showed on them. Now they do the 10% more damage too, and glow while the blessing lasts.
+  but their own hits gained nothing, and nothing showed on them. Now they hit harder too, and glow while the blessing lasts: skeletons do 10%
+  more damage, Conjure Animals' wolves about 20% (the game counts a wolf's damage stat twice). Measured on a server with lab bots.
 
 ## What changed in 0.3.8
 

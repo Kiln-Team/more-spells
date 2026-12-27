@@ -17,7 +17,7 @@ Keep the health bar, status icons and the target in frame. A second before relea
    should be that number (an Eternal's own Healer enhancement counts only while it is selected).
    A player who joined a server doesn't have the line.
 3. **Bless on a summon.** Cast Conjure Animals, then Bless within 10 m of the wolves. Golden motes should drift around both for a minute, and
-   the numbers of their bites should be a tenth higher. A companion from one of the game's own skills or gems should glow as well.
+   their bites should do about a fifth more. A companion from one of the game's own skills or gems should glow as well.
 
 ## 0.3.8 checks
 
