@@ -49,7 +49,7 @@ public sealed class SupportTests
         "greater-invisibility-veil", "greater-invisibility-ambush-edge",
         "spirit-guardians-aura", "spirit-guardians-slow", "spirit-guardians-ward", "spirit-guardians-grace-aura",
         "lesser-restoration-purity-ward", "warding-circle-ward",
-        "bless-blessing", "bless-fortune-edge",
+        "bless-blessing", "bless-creature", "bless-fortune-edge",
         "healing-word-safeguard-shield", "mass-healing-word-quickening-haste", "resurrection-second-wind",
         "hunters-mark-mark",
         "searing-strike-ready", "searing-strike-burn", "searing-strike-spread-ready",
@@ -197,6 +197,13 @@ public sealed class SupportTests
             Assert.InRange(bless.Modifies[stat], 0.0999, 0.1001, $"{stat}: 10% more");
         foreach (var stat in new[] { Stat.ResistPhysical, Stat.ResistMagical, Stat.ResistPoison })
             Assert.InRange(bless.Modifies[stat], 0.1999, 0.2001, $"{stat}: 20% less taken");
+        // a creature hits by a stat of its own (0.3.9): only creatures get this one, for as long
+        var creature = Model<StatusBlock>("bless-creature");
+        Assert.Equal(1, creature.Modifies.Count, "one stat");
+        Assert.InRange(creature.Modifies[Stat.Of(GameAttributes.DamageMod_Multiplier)], 0.0999, 0.1001, "a creature: 10% more");
+        Assert.Equal(bless.Seconds, creature.Seconds, "as long as the blessing");
+        var effects = Assert.NotNull(Model<SpellBlock>("bless").Delivery as AroundBlock, "Bless is an area").Effects;
+        Assert.Equal(2, effects.Count, "the blessing, and a creature's share");
     }
 
     /// <summary>The two Strikes run their hits themselves, with no C#: since 0.3.0 every melee or ranged hit for 12 s (no hit count, nothing

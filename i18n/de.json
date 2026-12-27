@@ -419,6 +419,8 @@
   "spells/bless/eternal/name": {"en": "Eternal Bless", "text": "Ewiger Segen"},
   "statuses/bless-blessing/name": {"en": "Blessed", "text": "Gesegnet"},
   "statuses/bless-blessing/description": {"en": "A blessing sits on you: 10% more melee, ranged and magic damage, and 20% less damage taken.", "text": "Ein Segen liegt auf dir: 10 % mehr Nahkampf-, Fernkampf- und Magieschaden und 20 % weniger erlittener Schaden."},
+  "statuses/bless-creature/name": {"en": "Blessed", "text": "Gesegnet"},
+  "statuses/bless-creature/description": {"en": "Its hits do 10% more damage.", "text": "Seine Treffer richten 10 % mehr Schaden an."},
   "statuses/bless-fortune-edge/name": {"en": "Fortune", "text": "Glück"},
   "statuses/bless-fortune-edge/description": {"en": "Your hits are 5% more likely to be critical.", "text": "Deine Treffer sind mit 5 % höherer Wahrscheinlichkeit kritisch."},
   "statuses/healing-word-safeguard-shield/name": {"en": "Safeguard", "text": "Schutzwall"},

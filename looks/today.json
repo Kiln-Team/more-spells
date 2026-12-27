@@ -1513,7 +1513,7 @@
       },
       "cast": { "manaCost": 44, "vfx": { "name": "mending-bud", "tint": "#ffbe60" } },
       "delivery": { "type": "around", "radius": 10, "affects": "friends", "vfx": { "name": "mending-wave", "tint": "#ffae54", "size": 0.66667, "offset": [0, 0.08, 0] },
-        "effects": [ { "applies": "bless-blessing" } ] },
+        "effects": [ { "applies": "bless-blessing" }, { "run": "more-spells.ACreature", "applies": "bless-creature" } ] },
       "level": 14,
       "recipe": { "station": "0xc86873f9", "makes": 20,
         "needs": { "Material_T2_Amber": 3, "Material_T2_Glow_Dust": 1, "Material_T2_CorruptedBoarTusk": 1 } },
@@ -2120,6 +2120,15 @@
       "kind": "debuff",
       "seconds": 5, "tickEvery": 1, "look": "poison",
       "onTick": [ { "damage": { "poison": 6, "flat": true }, "flinch": "none" } ]
+    },
+    "bless-creature": {
+      "name": "Blessed", "description": "Its hits do 10% more damage.",
+      "texts": {
+        "fr": { "name": "Béni", "description": "Ses coups infligent 10 % de dégâts en plus." },
+        "de": { "name": "Gesegnet", "description": "Seine Treffer richten 10 % mehr Schaden an." }
+      },
+      "kind": "buff", "seconds": 60,
+      "modifies": { "DamageMod_Multiplier": 0.1 }
     },
     "resurrection-second-wind": {
       "name": "Second Wind", "description": "You were raised from the brink: you take half damage for a moment.",

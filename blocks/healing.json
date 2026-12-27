@@ -111,6 +111,18 @@
       "modifies": { "melee-damage": 0.1, "ranged-damage": 0.1, "magic-damage": 0.1,
                     "resist-physical": 0.2, "resist-magical": 0.2, "resist-poison": 0.2 }
     },
+    // What a creature on your side gets besides: it has none of the three damage stats above, all its hits go by one of its own (measured: a wolf's
+    // DamageMod is 0.3; the multiplier makes that 0.33). Its glow is here, as CharacterEffects only dresses players.
+    "bless-creature": {
+      "name": "Blessed", "description": "Its hits do 10% more damage.",
+      "texts": {
+        "fr": { "name": "Béni", "description": "Ses coups infligent 10 % de dégâts en plus." },
+        "de": { "name": "Gesegnet", "description": "Seine Treffer richten 10 % mehr Schaden an." }
+      },
+      "kind": "buff", "seconds": 60,
+      "modifies": { "DamageMod_Multiplier": 0.1 },
+      "vfx": { "name": "kit-aura-motes", "tint": "#ffd27a", "size": 0.9, "offset": [0, 0.8, 0], "parameters": { "brightness": 0.6, "count": 0.5 } }
+    },
     // Eternal Bless: the same minute, and 5 points more critical chance on melee, ranged and magic hits.
     "bless-fortune-edge": {
       "name": "Fortune", "description": "Your hits are 5% more likely to be critical.",
@@ -320,7 +332,7 @@
       },
       "cast": { "manaCost": 44, "vfx": { "name": "kit-cast-dawn", "tint": "#ffd27a" } },
       "delivery": { "type": "around", "radius": 10, "affects": "friends", "vfx": { "name": "kit-wave-light", "tint": "#ffd27a", "size": 0.8, "parameters": { "brightness": 0.45 } },
-        "effects": [ { "applies": "bless-blessing" } ] },
+        "effects": [ { "applies": "bless-blessing" }, { "run": "more-spells.ACreature", "applies": "bless-creature" } ] },
       "level": 14,
       "recipe": { "station": "0xc86873f9", "makes": 20,
         "needs": { "Material_T2_Amber": 3, "Material_T2_Glow_Dust": 1, "Material_T2_CorruptedBoarTusk": 1 } },

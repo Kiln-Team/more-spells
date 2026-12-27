@@ -30,6 +30,10 @@ internal static class Foes
     [ImpactNative("AFoe")]
     public static bool AFoe(in NativeContext ctx, EntityId caster, EntityId target) => Moves(ctx, target) || !Moves(ctx, caster);
 
+    /// <summary>Whether an effect is on a creature and not on a player: Bless raises a creature's damage by another stat than a player's.</summary>
+    [ImpactNative("ACreature")]
+    public static bool ACreature(in NativeContext ctx, EntityId target) => !target.IsPlayer && Moves(ctx, target);
+
     private static bool Moves(in NativeContext ctx, EntityId who) =>
         ctx.TryRead<Walk>(who, out _) || ctx.TryRead<Tree>(who, out var tree) && ctx.TryRead<Walk>(new EntityId(tree.Root), out _);
 

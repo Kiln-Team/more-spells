@@ -8,6 +8,16 @@ Keep the health bar, status icons and the target in frame. A second before relea
 
 **Use a disposable world for terrain spells.** Shape Earth, Disintegrate, Earthquake and Orbital Strike can remove ground. Try heals with missing health and bring an ally if available. If a target is missing, move on. A skipped cast is easy to revisit.
 
+## 0.3.9 checks
+
+1. **Light.** Cast it at night in the open and in a cave. The light should hang over the left shoulder, reach three times as far as before
+   (24 m, faint at the end) and not dazzle on a wall beside you. Stand still for half a minute: it should not go dark or flash.
+2. **The healing tooltips.** In your own world, read Healing Word's tooltip with a staff, without one, with healer gear on and with a level of
+   Healer. The line "Heals ... now" should change within a second. Cast it with missing health: the health you get back should be that number.
+   A player who joined a server doesn't have the line.
+3. **Bless on a summon.** Cast Conjure Animals, then Bless within 10 m of the wolves. Golden motes should drift around both for a minute, and
+   the numbers of their bites should be a tenth higher. A companion from one of the game's own skills or gems should glow as well.
+
 ## 0.3.8 checks
 
 Cast Stinking Cloud over an empty chest and a creature. The chest should lose nothing, the creature as much as before.
@@ -229,7 +239,7 @@ Record game audio. Let each effect finish before casting the next so its shape a
 | 10 | Chill Touch | Watch the target at contact and as the curse fades. |
 | 11 | Feather Fall | Make a short drop and watch the feathers sink around you. |
 | 12 | Goodberry | Show the fruit appearing and the change in berry count. |
-| 13 | Light | Move from shade to sunlight, then recast to check for doubled lights. |
+| 13 | Light | Move from shade to sunlight, then recast to check for doubled lights. Show how far it lights a dark cave. |
 | 14 | Longstrider | Run past a dark wall to show the wind at your heels. |
 | 15 | Mage Armor | Turn sideways and run. Check the plates stay on you as they close from the feet up. |
 | 16 | Ray of Frost | Lead a moving foe and watch the chill on hit. |

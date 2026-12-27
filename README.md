@@ -17,6 +17,24 @@ each client before play. Orbital Strike has its own recordings; the other spells
 **Before you switch More Spells off or remove it, make a backup of your characters and worlds.** Spells and Eternals can be gone for good
 once a character or world loads without the mod, even if you switch it back on later. Spells stored in chests are at the most risk.
 
+## What changed in 0.3.9
+
+Replace More Spells on the host and every player's game. Kiln 0.2.0-dev.33.28 or later, as for 0.3.8, is all it needs. The spells you have
+keep their item IDs.
+
+- **Light lights three times as far:** 24 m around you instead of 8, from over your left shoulder, clear of the staff in your right hand. It no
+  longer goes dark for a moment every twelve seconds.
+- **The healing spells say what they heal for you.** The descriptions of Healing Word, Mass Healing Word, Mass Cure Wounds and Healing Grove
+  can only name the number before your staff and your healing bonus, so they read the same whatever you wear. In single player, or when you
+  host, their tooltips now have a line with the real one: "Heals 242 now: 60 + 23 from your staff, healing bonus x2.92." Players who join
+  a server see the description only.
+- **What counts for the healing bonus:** the Healer skill (15% a level) and healer gear. A tier 4 healer chest alone nearly doubles a heal.
+  Measured on a server with lab bots; the heals themselves are as in 0.3.8.
+- If the game can't tell the mod one of the three (staff, healing bonus, Intelligence), the other two still count, and `kiln.log` says which
+  one is missing. The first heals of a session are in the log too, with what they were made of.
+- **Bless works on summoned creatures.** Conjure Animals' wolves and other creatures on your side already took 20% less damage while blessed,
+  but their own hits gained nothing, and nothing showed on them. Now they do the 10% more damage too, and glow while the blessing lasts.
+
 ## What changed in 0.3.8
 
 Replace More Spells on the host and every player's game. Kiln 0.2.0-dev.33.28 or later, as for 0.3.7, is all it needs. The spells you have
@@ -378,7 +396,7 @@ Tiers follow the game's (T1 to T7). The Eternal's signature is its fifth perk.
 ### Transmutation
 | Spell | Tier | What it does | Eternal's signature |
 |---|---|---|---|
-| Light | T1 | A light follows over your shoulder for 10 minutes. | Radiance: 15% more damage to the Fell. |
+| Light | T1 | A light follows over your left shoulder for 10 minutes and lights 24 m around you. | Radiance: 15% more damage to the Fell. |
 | Longstrider | T1 | You move 15% faster for 10 minutes. | Easy Breath: sprinting costs 25% less stamina. |
 | Feather Fall | T1 | You and friends near you take no fall damage for a minute. | Light Step: climbing costs 25% less stamina. |
 | Thorn Lash | T1 | A whip of thorns that hurts and pulls the target to you. | Barbed Hide: whoever hits you is rooted for 1 second. |

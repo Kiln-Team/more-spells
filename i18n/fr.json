@@ -419,6 +419,8 @@
   "spells/bless/eternal/name": {"en": "Eternal Bless", "text": "Bénédiction éternelle"},
   "statuses/bless-blessing/name": {"en": "Blessed", "text": "Béni"},
   "statuses/bless-blessing/description": {"en": "A blessing sits on you: 10% more melee, ranged and magic damage, and 20% less damage taken.", "text": "Une bénédiction repose sur vous : 10 % de dégâts de mêlée, à distance et magiques en plus, et 20 % de dégâts subis en moins."},
+  "statuses/bless-creature/name": {"en": "Blessed", "text": "Béni"},
+  "statuses/bless-creature/description": {"en": "Its hits do 10% more damage.", "text": "Ses coups infligent 10 % de dégâts en plus."},
   "statuses/bless-fortune-edge/name": {"en": "Fortune", "text": "Fortune"},
   "statuses/bless-fortune-edge/description": {"en": "Your hits are 5% more likely to be critical.", "text": "Vos coups ont 5 % de chances de plus d'être critiques."},
   "statuses/healing-word-safeguard-shield/name": {"en": "Safeguard", "text": "Sauvegarde"},

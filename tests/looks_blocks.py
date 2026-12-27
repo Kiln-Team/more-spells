@@ -208,6 +208,7 @@ class LooksBlocks(unittest.TestCase):
             mine = [plain(spells[name][1])] if name in spells else []
             mine += [plain(text) for s, (_, text) in statuses.items() if s.startswith(name) or (name, s) == ("resurrection", "resurrection-second-wind")]
             ends = [v for _, vs in tool.ENDS.values() for v in vs]     # how a status ends is the tool's, no line of the recipe
+            ends += tool.CREATURE_WORN.values()                         # and so is what a creature wears of a player's look
             blocked = {(v["name"][4:], v.get("size", 1)) for block in mine for v in refs(block) if v not in ends}
             for key in set(want) | set(shown) | blocked:
                 self.assertEqual(want[key], shown[key] + (key in blocked), f"{name}: {key} recipe {want[key]}, show {shown[key]}, block {key in blocked}")

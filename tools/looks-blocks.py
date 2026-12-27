@@ -66,6 +66,11 @@ WEAR = {
     "fly": ["fly-flight", "fly-landing"], "light": ["light-orb"],
 }
 
+# statuses only creatures carry: src/Impacts/CharacterEffects.cs dresses players, so what stays on a creature is its block's
+CREATURE_WORN = {
+    "bless-creature": {"name": "kit-aura-motes", "tint": "#ffd27a", "size": 0.9, "offset": [0, 0.8, 0], "parameters": {"brightness": 0.6, "count": 0.5}},
+}
+
 # the one look at a status's start or end that no line of a recipe says and today's would belong to another look: Hold Person's crystal shatters, its
 # chains break; Word of Recall leaves in the game's Blink. {status: (the list, what its first effect shows and what is shown besides)}
 ENDS = {
@@ -732,6 +737,8 @@ def dress(r, spell, statuses):
             show_wear = [r.shown(p, **({"for": int(lasts * 1000)} if r.span(p) is None else {})) for p in r.left["wear"]]
             r.left["wear"] = []
 
+    for status in CREATURE_WORN.keys() & set(mine):
+        statuses[status]["vfx"] = copy.deepcopy(CREATURE_WORN[status])
     for status in ENDS.keys() & set(mine):
         where, (first, *more) = copy.deepcopy(ENDS[status])
         statuses[status][where][0]["vfx"] = first
@@ -858,6 +865,9 @@ def build(root, book, on, resync=False):
     tree, pieces = Tree(root), looks.kit()
     if resync:
         for key, old in list(tree.store.items()):
+            if key not in tree.where:       # a merge took the block away
+                del tree.store[key]
+                continue
             now = tree.current(key)
             was, has = translations.plain(translations.parse(old)), translations.plain(translations.parse(now))
             if bare(was) != bare(has):

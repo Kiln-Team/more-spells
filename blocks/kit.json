@@ -856,7 +856,7 @@
       "light": {"color": "#ffffff", "radius": 8, "brightness": 3, "fog": 0.4, "fadeIn": 0.5, "fadeOut": 0.5, "flicker": 0.04}
     },
     // The same light for somebody to see by: it reaches three times as far (the spell Light). Brighter as well, as light falls off with the
-    // square of the distance; "fog" is a third, so its glow in mist stays the lamp's.
+    // square of the distance: what the lamp gives at 4 and 6 m, this gives at about 10 and 16. "fog" is less, so its glow in mist stays the lamp's.
     "kit-lamp-far": {
       "particles": [
         {"burst": 1, "rate": 2.5, "maxCount": 4, "lifetime": 0.8, "speed": 0, "size": 0.075, "alpha": [0, 1, 0], "intensity": 14, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
@@ -870,7 +870,7 @@
         {"burst": 2, "rate": 0.8, "maxCount": 7, "lifetime": [3, 5], "speed": 0, "size": [0.012, 0.02, 0.012], "alpha": [0, 1, 0.5, 1, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
           "shader": {"file": "shaders/build/kit.spv", "constants": [3, 0.17, 0, 0.7, 0.16, 0, 0.03, 0.02]}}
       ],
-      "light": {"color": "#ffffff", "radius": 24, "brightness": 9, "fog": 0.13, "fadeIn": 0.5, "fadeOut": 0.5, "flicker": 0.04}
+      "light": {"color": "#ffffff", "radius": 24, "brightness": 14, "fog": 0.09, "fadeIn": 0.5, "fadeOut": 0.5, "flicker": 0.04}
     },
     // One thin thread of light flies from here to there, a little bowed, and is drawn in behind its head.
     "kit-beam-thread": {
