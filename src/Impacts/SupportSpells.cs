@@ -201,6 +201,7 @@ public static class SupportSpells
         Quarry.Clear();
         Unsigned.Clear();
         Staffs.Clear();
+        (_healsSaid, _grovesSaid) = (0, 0);
         Handles.Clear();
         _eternals = null;
         _retryAt = 0;
@@ -344,7 +345,7 @@ public static class SupportSpells
                 case SupportAction.Marked: Remember(e.Who, e.Other); break;
                 case SupportAction.Cast: Cast(e.Who, e.Item, e.Signature); break;
                 case SupportAction.GroveHeal: GroveBonusHeal(e.Who, e.Other); break;
-                case SupportAction.SpellHeal: AddHeal(e.Other, SpellExtra(e.Heal, StaffPowerOf(e.Who), HealingOf(e.Who))); break;
+                case SupportAction.SpellHeal: SpellBonusHeal(e.Who, e.Other, e.Heal); break;
             }
         }
         catch (Exception ex)
@@ -354,8 +355,36 @@ public static class SupportSpells
     }
 
     // Healing Grove's bonuses: the caster's Intelligence and staff now, and their healing bonus on the tick's whole heal.
-    private static void GroveBonusHeal(EntityId caster, EntityId target) => AddHeal(target,
-        GroveExtra(AttributeValues.Read(caster, GameAttributes.Intelligence)?.Value ?? 0, StaffPowerOf(caster), HealingOf(caster)));
+    private static void GroveBonusHeal(EntityId caster, EntityId target)
+    {
+        var (staff, healing) = (StaffPowerOf(caster), HealingOf(caster));
+        var extra = GroveExtra(AttributeValues.Read(caster, GameAttributes.Intelligence)?.Value ?? 0, staff, healing ?? 1);
+        SayHeal("Healing Grove", caster, target, GroveHealBase, staff, healing, extra, AddHeal(target, extra), ref _grovesSaid);
+    }
+
+    // The staff's and the healing bonus's share of an instant heal.
+    private static void SpellBonusHeal(EntityId caster, EntityId target, int heal)
+    {
+        var (staff, healing) = (StaffPowerOf(caster), HealingOf(caster));
+        var extra = SpellExtra(heal, staff, healing ?? 1);
+        SayHeal("a healing spell", caster, target, heal, staff, healing, extra, AddHeal(target, extra), ref _healsSaid);
+    }
+
+    // The first heals of a session are in the log with what they were made of: a player's report can then be read (Aisu9, 0.3.8).
+    private const int HealsSaid = 8;
+    private static int _healsSaid, _grovesSaid;
+
+    private static void SayHeal(string what, EntityId caster, EntityId target, int heal, int staff, double? healing, int extra, int taken, ref int said)
+    {
+        if (said >= HealsSaid) return;
+        said++;
+        _log?.Info(HealLine(what, caster, target, heal, staff, healing, extra, taken));
+    }
+
+    internal static string HealLine(string what, EntityId caster, EntityId target, int heal, int staff, double? healing, int extra, int taken) =>
+        FormattableString.Invariant($"more-spells: {what} of {heal} on {target}: {caster} adds {extra} (staff {staff}, healing bonus ")
+        + (healing is { } h ? FormattableString.Invariant($"x{h:0.##}") : "not readable")
+        + FormattableString.Invariant($"), {taken} of it taken in");
 
     // The power a caster's staff had when it was last seen, and when: a grove goes on for 12 s, and its caster may take a sword in
     // that time. Gone with the player (Forget).
@@ -394,14 +423,12 @@ public static class SupportSpells
         return gear.PowerAt(Math.Max(1, Items.GearOf(item)?.Level ?? gear.Level));
     }
 
-    // The caster's healing multiplier now: 1 (no bonus) when they are gone or the attributes can't be read here.
-    private static double HealingOf(EntityId caster) => AttributeValues.Read(caster, GameAttributes.HealingMod)?.Value ?? 1;
+    // The caster's healing multiplier now (1: no bonus); null when they are gone or the attributes can't be read here.
+    private static double? HealingOf(EntityId caster) => AttributeValues.Read(caster, GameAttributes.HealingMod)?.Value;
 
-    // Never on someone who died since the spell's own heal: a heal would raise them.
-    private static void AddHeal(EntityId target, int health)
-    {
-        if (health > 0 && Combat.GetHealth(target) is { Dead: false }) Combat.Heal(target, health);
-    }
+    // The health it added. Never on someone who died since the spell's own heal: a heal would raise them.
+    private static int AddHeal(EntityId target, int health) =>
+        health > 0 && Combat.GetHealth(target) is { Dead: false } ? Combat.Heal(target, health) : 0;
 
     // Greater Invisibility: the hold on enemy aim is Combat.Shelter. One per player: a status applied again takes the new hold first and
     // lets the old one go, so the player is never exposed in between; whatever ends it (its time, a removal, a death) lets go.

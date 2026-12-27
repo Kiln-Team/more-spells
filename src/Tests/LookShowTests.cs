@@ -1060,6 +1060,19 @@ internal sealed class LookShowTests
     }
 
     [KilnTest]
+    public void A_light_that_is_renewed_does_not_go_dark()
+    {
+        var worn = CharacterEffects.Worn(LookData.Embedded(out _)).Where(l => l.For == 0).ToList();
+        Assert.True(worn.Where(l => l.Status == "light-orb").Select(l => l.Fx).SequenceEqual(new[] { "kit-lamp", "kit-aura-motes" }), "the light's two pieces");
+        foreach (var look in worn)
+            Assert.Equal(look.Fx == "kit-aura-guardians", CharacterEffects.CutsOff(look), $"{look.Status}: {look.Fx}");
+        Assert.True(CharacterEffects.Worn(LookData.None).All(CharacterEffects.CutsOff), "the looks from before the library burst once");
+        // what the old one loses the new one gains, so the sum stays: the lamp fades in as long as it fades out
+        var lamp = Assert.NotNull((Blocks.Find("kit-lamp", "more-spells") as BlockHandle<VfxBlock>)?.Block?.Light, "the lamp's light");
+        Assert.Equal(lamp.FadeOut, lamp.FadeIn, "the lamp's fades");
+    }
+
+    [KilnTest]
     public void What_plays_once_as_a_status_appears_does_not_come_back()
     {
         var worn = CharacterEffects.Worn(Words).Where(l => l.Status == "word-of-recall-channel").ToList();

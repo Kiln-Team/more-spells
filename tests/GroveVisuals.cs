@@ -103,6 +103,13 @@ internal static class GroveVisuals
                      (120d, 38, 1.15, 40) })
             if (MoreSpells.SupportSpells.GroveExtra(intelligence, staff, healing) != more)
                 throw new InvalidDataException($"The grove at {intelligence} Intelligence with a staff of {staff} at {healing} should gain {more}, not {MoreSpells.SupportSpells.GroveExtra(intelligence, staff, healing)}");
+        // the first heals of a session are in the log: what a report is read by
+        foreach (var (healing, said) in new (double?, string)[] { (1.45, "healing bonus x1.45)"), (1, "healing bonus x1)"), (null, "healing bonus not readable)") })
+        {
+            var line = MoreSpells.SupportSpells.HealLine("a healing spell", new Kiln.EntityId(16), new Kiln.EntityId(17), 60, 38, healing, 53, 40);
+            if (!line.Contains(" of 60 on ") || !line.Contains(" adds 53 (staff 38, " + said) || !line.EndsWith(", 40 of it taken in"))
+                throw new InvalidDataException($"The log line of a heal reads: {line}");
+        }
         var spells = Read("healing").GetProperty("spells");
         foreach (var name in new[] { "healing-word", "mass-healing-word", "mass-cure-wounds", "healing-grove" })
             foreach (var text in new[] { spells.GetProperty(name), spells.GetProperty(name).GetProperty("eternal") })

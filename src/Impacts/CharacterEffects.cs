@@ -136,6 +136,13 @@ internal sealed class CharacterEffects(Logger log)
         if (now < due) return (false, due);
         return (true, look.Every > 0 ? now + look.Every : look.For > 0 ? long.MaxValue : now + RenewMs);
     }
+
+    /// <summary>Whether a renewed look's old play goes at once: where its pictures come in one burst that lives on for seconds (the
+    /// guardians, and the looks from before the library), two of them would be seen. The library's other pieces that stay come a little
+    /// at a time and fade.</summary>
+    internal static bool CutsOff(Look look) =>
+        look.For == 0 && (look.Fx == "kit-aura-guardians" || !look.Fx.StartsWith("kit-", StringComparison.Ordinal));
+
     private Bindings _bindings = new();
     private readonly Dictionary<(EntityId Entity, VfxId Effect, string Variant), (VfxHandle Handle, long Next)> _active = new();
     private readonly HashSet<(EntityId Entity, VfxId Effect, string Variant)> _wanted = new();
@@ -194,11 +201,13 @@ internal sealed class CharacterEffects(Logger log)
                         if (!seen) _active[key] = (default, next);
                         continue;
                     }
-                    if (seen && !old.Handle.IsNone) Vfx.Stop(old.Handle, immediate: look.For == 0);
                     // Finite plays bound the lifetime of a lost stop message. Re-attach periodically so
                     // players joining or coming into range also see existing ten-minute wards.
                     var handle = Vfx.PlayOn(look.Effect, who, look.Anchor, look.At, look.Params,
                         look.For > 0 ? TimeSpan.FromMilliseconds(look.For) : Lifetime);
+                    // The old play fades out under the new one, which fades in: cut off at once, a light was dark for a moment at
+                    // every renewal (Aisu9, 0.3.8).
+                    if (seen && !old.Handle.IsNone) Vfx.Stop(old.Handle, immediate: CutsOff(look));
                     _active[key] = (handle, handle.IsNone ? now : next);   // refused: again at the next look
                 }
             }

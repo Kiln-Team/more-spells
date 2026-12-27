@@ -853,7 +853,7 @@
         {"burst": 2, "rate": 0.8, "maxCount": 7, "lifetime": [3, 5], "speed": 0, "size": [0.012, 0.02, 0.012], "alpha": [0, 1, 0.5, 1, 0], "intensity": 8, "emissive": 1, "blend": "additive", "texture": "vfx/glow.png",
           "shader": {"file": "shaders/build/kit.spv", "constants": [3, 0.17, 0, 0.7, 0.16, 0, 0.03, 0.02]}}
       ],
-      "light": {"color": "#ffffff", "radius": 8, "brightness": 3, "fog": 0.4, "fadeIn": 0.3, "fadeOut": 0.5, "flicker": 0.04}
+      "light": {"color": "#ffffff", "radius": 8, "brightness": 3, "fog": 0.4, "fadeIn": 0.5, "fadeOut": 0.5, "flicker": 0.04}
     },
     // One thin thread of light flies from here to there, a little bowed, and is drawn in behind its head.
     "kit-beam-thread": {
