@@ -65,7 +65,7 @@ internal static class GroveVisuals
                 throw new InvalidDataException($"Intelligence {intelligence} should add {bonus} a second");
         var most = MoreSpells.SupportSpells.GroveHealBase + MoreSpells.SupportSpells.GroveBonusMost;
         var said = $"recover {MoreSpells.SupportSpells.GroveHealBase} health each second inside it, plus 1 for every " +
-            $"{MoreSpells.SupportSpells.GrovePointsPerHealth} points of your Intelligence (at most {most} a second) and a quarter of your staff's damage.";
+            $"{MoreSpells.SupportSpells.GrovePointsPerHealth} points of your Intelligence (at most {most} a second) and a quarter of your staff's damage, raised by your healing bonus.";
         foreach (var text in new[] { spell, spell.GetProperty("eternal") })
             if (!text.GetProperty("description").GetString()!.Contains(said))
                 throw new InvalidDataException($"Healing Grove's text must say '{said}'");
@@ -113,8 +113,31 @@ internal static class GroveVisuals
         var spells = Read("healing").GetProperty("spells");
         foreach (var name in new[] { "healing-word", "mass-healing-word", "mass-cure-wounds", "healing-grove" })
             foreach (var text in new[] { spells.GetProperty(name), spells.GetProperty(name).GetProperty("eternal") })
-                if (!text.GetProperty("description").GetString()!.Contains("your staff's damage"))
-                    throw new InvalidDataException($"{name}'s text must say that the staff counts");
+                if (text.GetProperty("description").GetString() is var said && (!said!.Contains("your staff's damage") || !said.Contains("raised by your healing bonus")))
+                    throw new InvalidDataException($"{name}'s text must say that the staff and the healing bonus count");
+    }
+
+    // The tooltip's line of what a healing spell heals now (0.3.9): the block's number and what SupportSpells adds, the same sums.
+    public static void HealTooltips()
+    {
+        var spells = MoreSpells.HealTooltip.Spells;
+        if (!spells.Select(s => s.Name).SequenceEqual(new[] { "healing-word", "mass-healing-word", "mass-cure-wounds", "healing-grove" }))
+            throw new InvalidDataException("The four healing spells have the line");
+        foreach (var (name, staff, healing, intelligence, now, line) in new (string, int, double?, double, int, string)[]
+                 {
+                     ("healing-word", 38, 1.15, 0, 113, "Heals 113 now: 60 + 38 from your staff, healing bonus x1.15."),
+                     ("healing-word", 0, 1, 400, 60, "Heals 60 now: 60 + 0 from your staff, healing bonus x1."),
+                     ("mass-cure-wounds", 38, null, 0, 218, "Heals 218 now: 180 + 38 from your staff, healing bonus x1."),
+                     ("healing-grove", 38, 1.15, 120, 56, "Heals 56 each second now: 16 + 33 from your Intelligence and staff, healing bonus x1.15."),
+                 })
+        {
+            var (spell, caster) = (spells.Single(s => s.Name == name), new MoreSpells.SupportSpells.Caster(staff, healing, intelligence));
+            if (MoreSpells.HealTooltip.Heals(spell, caster) != now || MoreSpells.HealTooltip.Line("en", spell, caster) != line)
+                throw new InvalidDataException($"{name}'s tooltip reads: {MoreSpells.HealTooltip.Line("en", spell, caster)}");
+            var most = spell.Heal + (spell.Grove ? MoreSpells.SupportSpells.GroveExtra(intelligence, staff, healing ?? 1)
+                : MoreSpells.SupportSpells.SpellExtra(spell.Heal, staff, healing ?? 1));
+            if (most != now) throw new InvalidDataException($"{name} heals {most}, its tooltip says {now}");
+        }
     }
 
     private static double[] Constants(JsonElement p)

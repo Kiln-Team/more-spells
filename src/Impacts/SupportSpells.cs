@@ -202,6 +202,7 @@ public static class SupportSpells
         Unsigned.Clear();
         Staffs.Clear();
         (_healsSaid, _grovesSaid) = (0, 0);
+        Unread.Clear();
         Handles.Clear();
         _eternals = null;
         _retryAt = 0;
@@ -354,31 +355,56 @@ public static class SupportSpells
         }
     }
 
+    /// <summary>What a caster brings to a heal.</summary>
+    /// <param name="Staff">The power of their staff (<see cref="StaffPowerOf"/>).</param>
+    /// <param name="Healing">Their HealingMod; null when it can't be read.</param>
+    /// <param name="Intelligence">Their Intelligence, for Healing Grove; 0 when it can't be read.</param>
+    internal readonly record struct Caster(int Staff, double? Healing, double Intelligence);
+
+    /// <summary>Tick thread. What <paramref name="caster"/> brings to a heal now. Each part is read by itself: one that can't be read here
+    /// is left out (and named once in the log), and the others still count.</summary>
+    internal static Caster CasterOf(EntityId caster) => new(
+        Part("the staff", () => StaffPowerOf(caster)),
+        Part("the healing bonus", () => AttributeValues.Read(caster, GameAttributes.HealingMod)?.Value),
+        Part("Intelligence", () => AttributeValues.Read(caster, GameAttributes.Intelligence)?.Value ?? 0));
+
+    private static readonly HashSet<string> Unread = [];
+
+    private static T? Part<T>(string what, Func<T> read)
+    {
+        try { return read(); }
+        catch (Exception ex)
+        {
+            if (Unread.Add(what)) _log?.Warn($"more-spells: heals don't grow with {what}, it can't be read here: {ex.Message}");
+            return default;
+        }
+    }
+
     // Healing Grove's bonuses: the caster's Intelligence and staff now, and their healing bonus on the tick's whole heal.
     private static void GroveBonusHeal(EntityId caster, EntityId target)
     {
-        var (staff, healing) = (StaffPowerOf(caster), HealingOf(caster));
-        var extra = GroveExtra(AttributeValues.Read(caster, GameAttributes.Intelligence)?.Value ?? 0, staff, healing ?? 1);
-        SayHeal("Healing Grove", caster, target, GroveHealBase, staff, healing, extra, AddHeal(target, extra), ref _grovesSaid);
+        var from = CasterOf(caster);
+        var extra = GroveExtra(from.Intelligence, from.Staff, from.Healing ?? 1);
+        SayHeal("Healing Grove", caster, target, GroveHealBase, from, extra, AddHeal(target, extra), ref _grovesSaid);
     }
 
     // The staff's and the healing bonus's share of an instant heal.
     private static void SpellBonusHeal(EntityId caster, EntityId target, int heal)
     {
-        var (staff, healing) = (StaffPowerOf(caster), HealingOf(caster));
-        var extra = SpellExtra(heal, staff, healing ?? 1);
-        SayHeal("a healing spell", caster, target, heal, staff, healing, extra, AddHeal(target, extra), ref _healsSaid);
+        var from = CasterOf(caster);
+        var extra = SpellExtra(heal, from.Staff, from.Healing ?? 1);
+        SayHeal("a healing spell", caster, target, heal, from, extra, AddHeal(target, extra), ref _healsSaid);
     }
 
     // The first heals of a session are in the log with what they were made of: a player's report can then be read (Aisu9, 0.3.8).
     private const int HealsSaid = 8;
     private static int _healsSaid, _grovesSaid;
 
-    private static void SayHeal(string what, EntityId caster, EntityId target, int heal, int staff, double? healing, int extra, int taken, ref int said)
+    private static void SayHeal(string what, EntityId caster, EntityId target, int heal, Caster from, int extra, int taken, ref int said)
     {
         if (said >= HealsSaid) return;
         said++;
-        _log?.Info(HealLine(what, caster, target, heal, staff, healing, extra, taken));
+        _log?.Info(HealLine(what, caster, target, heal, from.Staff, from.Healing, extra, taken));
     }
 
     internal static string HealLine(string what, EntityId caster, EntityId target, int heal, int staff, double? healing, int extra, int taken) =>
@@ -390,26 +416,17 @@ public static class SupportSpells
     // that time. Gone with the player (Forget).
     private static readonly Dictionary<EntityId, (int Power, long At)> Staffs = new();
     private const long StaffMemoryMs = 15_000;
-    private static bool _staffSaid;
 
     /// <summary>Tick thread. The power of the caster's staff, the damage its tooltip shows at its level: the staff in hand, else the one in
-    /// their ranged slot, else the one seen up to 15 s ago, else 0 (no staff, no player, or it can't be read here).</summary>
+    /// their ranged slot, else the one seen up to 15 s ago, else 0 (no staff, or no player).</summary>
     internal static int StaffPowerOf(EntityId caster)
     {
         if (!caster.IsPlayer) return 0;
         var now = Now;
-        try
+        if ((PowerOf(Items.Held(caster)) ?? PowerOf(Items.Equipped(caster, EquipmentSlot.RangedWeapon))) is { } power)
         {
-            if ((PowerOf(Items.Held(caster)) ?? PowerOf(Items.Equipped(caster, EquipmentSlot.RangedWeapon))) is { } power)
-            {
-                Staffs[caster] = (power, now);
-                return power;
-            }
-        }
-        catch (KilnUnavailableException ex)
-        {
-            if (!_staffSaid) _log?.Warn($"more-spells: heals don't grow with the staff, it can't be read here: {ex.Message}");
-            _staffSaid = true;
+            Staffs[caster] = (power, now);
+            return power;
         }
         return Staffs.TryGetValue(caster, out var last) && now - last.At <= StaffMemoryMs ? last.Power : 0;
     }
@@ -422,9 +439,6 @@ public static class SupportSpells
         if (Content.Gear(entry) is not { HasDamage: true } gear) return null;
         return gear.PowerAt(Math.Max(1, Items.GearOf(item)?.Level ?? gear.Level));
     }
-
-    // The caster's healing multiplier now (1: no bonus); null when they are gone or the attributes can't be read here.
-    private static double? HealingOf(EntityId caster) => AttributeValues.Read(caster, GameAttributes.HealingMod)?.Value;
 
     // The health it added. Never on someone who died since the spell's own heal: a heal would raise them.
     private static int AddHeal(EntityId target, int health) =>

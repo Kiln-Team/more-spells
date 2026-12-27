@@ -31,6 +31,7 @@ Action[] tests =
     GroveVisuals.IntelligenceHeal,
     GroveVisuals.HealingBonus,
     GroveVisuals.StaffHeal,
+    GroveVisuals.HealTooltips,
     PropChecks.EveryAreaRunsTheCode,
     PropChecks.FourSpellsSpareThings,
     PropChecks.OnlyFoesPay,

@@ -1370,10 +1370,10 @@
     },
     "healing-word": {
       "name": "Healing Word",
-      "description": "A word that mends the ally you face, up to 25 m away, for 60 health plus your staff's damage. With no ally in front of you, it mends you.",
+      "description": "A word that mends the ally you face, up to 25 m away, for 60 health plus your staff's damage, raised by your healing bonus. With no ally in front of you, it mends you.",
       "texts": {
-        "fr": { "name": "Mot de guérison", "description": "Un mot qui soigne l'allié face à vous, jusqu'à 25 m, de 60 points de vie plus les dégâts de votre bâton. Sans allié devant vous, il vous soigne." },
-        "de": { "name": "Heilendes Wort", "description": "Ein Wort, das den Verbündeten vor dir, bis zu 25 m entfernt, um 60 Lebenspunkte plus den Schaden deines Magierstabs heilt. Ist kein Verbündeter vor dir, heilt es dich." }
+        "fr": { "name": "Mot de guérison", "description": "Un mot qui soigne l'allié face à vous, jusqu'à 25 m, de 60 points de vie plus les dégâts de votre bâton, augmentés par votre bonus de soin. Sans allié devant vous, il vous soigne." },
+        "de": { "name": "Heilendes Wort", "description": "Ein Wort, das den Verbündeten vor dir, bis zu 25 m entfernt, um 60 Lebenspunkte plus den Schaden deines Magierstabs heilt, erhöht um deinen Heilungsbonus. Ist kein Verbündeter vor dir, heilt es dich." }
       },
       "cast": { "manaCost": 30, "vfx": { "name": "mending-bud", "tint": "#83f3c7" } },
       "delivery": { "type": "chain", "targets": "allyOrSelf", "range": 25, "angle": 100, "jumps": 0,
@@ -1384,10 +1384,10 @@
       "eternal": {
         "damage": {},
         "level": 15, "manaCost": 36,
-        "description": "A word that mends the ally you face, up to 25 m away, for 60 health plus your staff's damage. With no ally in front of you, it mends you. It never runs out. Its last enhancement, Safeguard, adds a shield.",
+        "description": "A word that mends the ally you face, up to 25 m away, for 60 health plus your staff's damage, raised by your healing bonus. With no ally in front of you, it mends you. It never runs out. Its last enhancement, Safeguard, adds a shield.",
         "texts": {
-          "fr": { "description": "Un mot qui soigne l'allié face à vous, jusqu'à 25 m, de 60 points de vie plus les dégâts de votre bâton. Sans allié devant vous, il vous soigne. Il ne s'épuise jamais. Sa dernière amélioration, Sauvegarde, ajoute un bouclier.", "name": "Mot de guérison éternel" },
-          "de": { "description": "Ein Wort, das den Verbündeten vor dir, bis zu 25 m entfernt, um 60 Lebenspunkte plus den Schaden deines Magierstabs heilt. Ist kein Verbündeter vor dir, heilt es dich. Er verbraucht sich nie. Seine letzte Aufwertung, Schutzwall, fügt einen Schild hinzu.", "name": "Ewiges Heilendes Wort" }
+          "fr": { "description": "Un mot qui soigne l'allié face à vous, jusqu'à 25 m, de 60 points de vie plus les dégâts de votre bâton, augmentés par votre bonus de soin. Sans allié devant vous, il vous soigne. Il ne s'épuise jamais. Sa dernière amélioration, Sauvegarde, ajoute un bouclier.", "name": "Mot de guérison éternel" },
+          "de": { "description": "Ein Wort, das den Verbündeten vor dir, bis zu 25 m entfernt, um 60 Lebenspunkte plus den Schaden deines Magierstabs heilt, erhöht um deinen Heilungsbonus. Ist kein Verbündeter vor dir, heilt es dich. Er verbraucht sich nie. Seine letzte Aufwertung, Schutzwall, fügt einen Schild hinzu.", "name": "Ewiges Heilendes Wort" }
         },
         "perks": [ "Perk_Mana_Cost_Mod_5", "Perk_Skill_Level_Mage_Healer_1", "Perk_Recharge_Mana_T2", "Perk_Max_Adder_Health_T2", "healing-word-safeguard" ],
         "recipe": { "station": "0xc86873f9", "makes": 1,
@@ -1396,10 +1396,10 @@
     },
     "mass-healing-word": {
       "name": "Mass Healing Word",
-      "description": "A word heard by all your side within 15 m, you included: 90 health each, plus your staff's damage.",
+      "description": "A word heard by all your side within 15 m, you included: 90 health each, plus your staff's damage, raised by your healing bonus.",
       "texts": {
-        "fr": { "name": "Mot de guérison de groupe", "description": "Un mot entendu par tout votre camp à moins de 15 m, vous compris : 90 points de vie chacun, plus les dégâts de votre bâton." },
-        "de": { "name": "Massen-Heilendes Wort", "description": "Ein Wort, das deine ganze Seite im Umkreis von 15 m hört, du eingeschlossen: je 90 Lebenspunkte plus den Schaden deines Magierstabs." }
+        "fr": { "name": "Mot de guérison de groupe", "description": "Un mot entendu par tout votre camp à moins de 15 m, vous compris : 90 points de vie chacun, plus les dégâts de votre bâton, augmentés par votre bonus de soin." },
+        "de": { "name": "Massen-Heilendes Wort", "description": "Ein Wort, das deine ganze Seite im Umkreis von 15 m hört, du eingeschlossen: je 90 Lebenspunkte plus den Schaden deines Magierstabs, erhöht um deinen Heilungsbonus." }
       },
       "cast": { "manaCost": 68, "vfx": { "name": "mending-bud", "tint": "#77e6f6" } },
       "delivery": { "type": "around", "radius": 15, "affects": "friends", "vfx": { "name": "mending-wave", "tint": "#91efff", "size": 1, "offset": [0, 0.08, 0] },
@@ -1410,10 +1410,10 @@
       "eternal": {
         "damage": {},
         "level": 30, "manaCost": 78,
-        "description": "A word heard by all your side within 15 m, you included: 90 health each, plus your staff's damage. It never runs out. Its last enhancement, Quickening, makes them run faster for a moment.",
+        "description": "A word heard by all your side within 15 m, you included: 90 health each, plus your staff's damage, raised by your healing bonus. It never runs out. Its last enhancement, Quickening, makes them run faster for a moment.",
         "texts": {
-          "fr": { "description": "Un mot entendu par tout votre camp à moins de 15 m, vous compris : 90 points de vie chacun, plus les dégâts de votre bâton. Il ne s'épuise jamais. Sa dernière amélioration, Accélération, les fait courir plus vite un moment.", "name": "Mot de guérison de groupe éternel" },
-          "de": { "description": "Ein Wort, das deine ganze Seite im Umkreis von 15 m hört, du eingeschlossen: je 90 Lebenspunkte plus den Schaden deines Magierstabs. Er verbraucht sich nie. Seine letzte Aufwertung, Beschleunigung, lässt sie für einen Moment schneller laufen.", "name": "Ewiges Massen-Heilendes Wort" }
+          "fr": { "description": "Un mot entendu par tout votre camp à moins de 15 m, vous compris : 90 points de vie chacun, plus les dégâts de votre bâton, augmentés par votre bonus de soin. Il ne s'épuise jamais. Sa dernière amélioration, Accélération, les fait courir plus vite un moment.", "name": "Mot de guérison de groupe éternel" },
+          "de": { "description": "Ein Wort, das deine ganze Seite im Umkreis von 15 m hört, du eingeschlossen: je 90 Lebenspunkte plus den Schaden deines Magierstabs, erhöht um deinen Heilungsbonus. Er verbraucht sich nie. Seine letzte Aufwertung, Beschleunigung, lässt sie für einen Moment schneller laufen.", "name": "Ewiges Massen-Heilendes Wort" }
         },
         "perks": [ "Perk_Mana_Cost_Mod_5", "Perk_Skill_Level_Mage_Healer_2", "Perk_Recharge_Mana_T5", "Perk_Max_Adder_Health_T5", "mass-healing-word-quickening" ],
         "recipe": { "station": "0xc86873f9", "makes": 1,
@@ -1422,10 +1422,10 @@
     },
     "mass-cure-wounds": {
       "name": "Mass Cure Wounds",
-      "description": "Everyone on your side within 10 m, you included, is healed 180 health plus your staff's damage and stops bleeding.",
+      "description": "Everyone on your side within 10 m, you included, is healed 180 health plus your staff's damage, raised by your healing bonus, and stops bleeding.",
       "texts": {
-        "fr": { "name": "Soins de groupe", "description": "Tous les membres de votre camp à moins de 10 m, vous compris, récupèrent 180 points de vie plus les dégâts de votre bâton et cessent de saigner." },
-        "de": { "name": "Massenheilung", "description": "Alle auf deiner Seite im Umkreis von 10 m, du eingeschlossen, werden um 180 Lebenspunkte plus den Schaden deines Magierstabs geheilt und hören auf zu bluten." }
+        "fr": { "name": "Soins de groupe", "description": "Tous les membres de votre camp à moins de 10 m, vous compris, récupèrent 180 points de vie plus les dégâts de votre bâton, augmentés par votre bonus de soin, et cessent de saigner." },
+        "de": { "name": "Massenheilung", "description": "Alle auf deiner Seite im Umkreis von 10 m, du eingeschlossen, werden um 180 Lebenspunkte plus den Schaden deines Magierstabs geheilt, erhöht um deinen Heilungsbonus, und hören auf zu bluten." }
       },
       "cast": { "manaCost": 95, "vfx": { "name": "mending-bud", "tint": "#ffdfa1" } },
       "delivery": { "type": "around", "radius": 10, "affects": "friends", "vfx": { "name": "mending-wave", "tint": "#ffd998", "size": 0.66667, "offset": [0, 0.08, 0] },
@@ -1438,10 +1438,10 @@
       "eternal": {
         "damage": {},
         "level": 38, "manaCost": 110,
-        "description": "Everyone on your side within 10 m, you included, is healed 180 health plus your staff's damage and stops bleeding. It never runs out. Its last enhancement, Purge, also cleanses poison and burning.",
+        "description": "Everyone on your side within 10 m, you included, is healed 180 health plus your staff's damage, raised by your healing bonus, and stops bleeding. It never runs out. Its last enhancement, Purge, also cleanses poison and burning.",
         "texts": {
-          "fr": { "description": "Tous les membres de votre camp à moins de 10 m, vous compris, récupèrent 180 points de vie plus les dégâts de votre bâton et cessent de saigner. Il ne s'épuise jamais. Sa dernière amélioration, Purge, purifie aussi du poison et des brûlures.", "name": "Soins de groupe éternels" },
-          "de": { "description": "Alle auf deiner Seite im Umkreis von 10 m, du eingeschlossen, werden um 180 Lebenspunkte plus den Schaden deines Magierstabs geheilt und hören auf zu bluten. Er verbraucht sich nie. Seine letzte Aufwertung, Läuterung, reinigt auch von Gift und Verbrennung.", "name": "Ewige Massenheilung" }
+          "fr": { "description": "Tous les membres de votre camp à moins de 10 m, vous compris, récupèrent 180 points de vie plus les dégâts de votre bâton, augmentés par votre bonus de soin, et cessent de saigner. Il ne s'épuise jamais. Sa dernière amélioration, Purge, purifie aussi du poison et des brûlures.", "name": "Soins de groupe éternels" },
+          "de": { "description": "Alle auf deiner Seite im Umkreis von 10 m, du eingeschlossen, werden um 180 Lebenspunkte plus den Schaden deines Magierstabs geheilt, erhöht um deinen Heilungsbonus, und hören auf zu bluten. Er verbraucht sich nie. Seine letzte Aufwertung, Läuterung, reinigt auch von Gift und Verbrennung.", "name": "Ewige Massenheilung" }
         },
         "perks": [ "Perk_Mana_Cost_Mod_5", "Perk_Skill_Level_Mage_Healer_2", "Perk_Recharge_Health_T6", "Perk_Max_Adder_Health_T6", "mass-cure-wounds-purge" ],
         "recipe": { "station": "0xc86873f9", "makes": 1,
@@ -1450,10 +1450,10 @@
     },
     "healing-grove": {
       "name": "Healing Grove",
-      "description": "Grow a wide healing grove on the chosen ground for 12 seconds. You and your allies recover 16 health each second inside it, plus 1 for every 5 points of your Intelligence (at most 40 a second) and a quarter of your staff's damage.",
+      "description": "Grow a wide healing grove on the chosen ground for 12 seconds. You and your allies recover 16 health each second inside it, plus 1 for every 5 points of your Intelligence (at most 40 a second) and a quarter of your staff's damage, raised by your healing bonus.",
       "texts": {
-        "fr": { "name": "Bosquet guérisseur", "description": "Faites pousser un large bosquet guérisseur sur le sol choisi pendant 12 secondes. Vous et vos alliés récupérez 16 points de vie par seconde à l'intérieur, plus 1 pour chaque tranche de 5 points de votre Intelligence (40 par seconde au maximum) et un quart des dégâts de votre bâton." },
-        "de": { "name": "Heilhain", "description": "Lass auf dem gewählten Boden 12 Sekunden lang einen weiten Heilhain wachsen. Du und deine Verbündeten erhaltet darin jede Sekunde 16 Lebenspunkte zurück, plus 1 für je 5 Punkte deiner Intelligenz (höchstens 40 pro Sekunde) und ein Viertel vom Schaden deines Magierstabs." }
+        "fr": { "name": "Bosquet guérisseur", "description": "Faites pousser un large bosquet guérisseur sur le sol choisi pendant 12 secondes. Vous et vos alliés récupérez 16 points de vie par seconde à l'intérieur, plus 1 pour chaque tranche de 5 points de votre Intelligence (40 par seconde au maximum) et un quart des dégâts de votre bâton, le tout augmenté par votre bonus de soin." },
+        "de": { "name": "Heilhain", "description": "Lass auf dem gewählten Boden 12 Sekunden lang einen weiten Heilhain wachsen. Du und deine Verbündeten erhaltet darin jede Sekunde 16 Lebenspunkte zurück, plus 1 für je 5 Punkte deiner Intelligenz (höchstens 40 pro Sekunde) und ein Viertel vom Schaden deines Magierstabs, erhöht um deinen Heilungsbonus." }
       },
       "cast": { "aim": "ground", "manaCost": 60, "vfx": { "name": "mending-bud", "tint": "#9be9a7" } },
       "onCast": [ { "run": "more-spells.SoundZone" } ],
@@ -1466,10 +1466,10 @@
       "eternal": {
         "damage": {},
         "level": 27, "manaCost": 72,
-        "description": "Grow a wide healing grove on the chosen ground for 12 seconds. You and your allies recover 16 health each second inside it, plus 1 for every 5 points of your Intelligence (at most 40 a second) and a quarter of your staff's damage. It never runs out. Its last enhancement, Balm, also stops bleeding.",
+        "description": "Grow a wide healing grove on the chosen ground for 12 seconds. You and your allies recover 16 health each second inside it, plus 1 for every 5 points of your Intelligence (at most 40 a second) and a quarter of your staff's damage, raised by your healing bonus. It never runs out. Its last enhancement, Balm, also stops bleeding.",
         "texts": {
-          "fr": { "description": "Faites pousser un large bosquet guérisseur sur le sol choisi pendant 12 secondes. Vous et vos alliés récupérez 16 points de vie par seconde à l'intérieur, plus 1 pour chaque tranche de 5 points de votre Intelligence (40 par seconde au maximum) et un quart des dégâts de votre bâton. Il ne s'épuise jamais. Sa dernière amélioration, Baume, arrête aussi les saignements.", "name": "Bosquet guérisseur éternel" },
-          "de": { "description": "Lass auf dem gewählten Boden 12 Sekunden lang einen weiten Heilhain wachsen. Du und deine Verbündeten erhaltet darin jede Sekunde 16 Lebenspunkte zurück, plus 1 für je 5 Punkte deiner Intelligenz (höchstens 40 pro Sekunde) und ein Viertel vom Schaden deines Magierstabs. Er verbraucht sich nie. Seine letzte Aufwertung, Balsam, stillt auch Blutungen.", "name": "Ewiger Heilhain" }
+          "fr": { "description": "Faites pousser un large bosquet guérisseur sur le sol choisi pendant 12 secondes. Vous et vos alliés récupérez 16 points de vie par seconde à l'intérieur, plus 1 pour chaque tranche de 5 points de votre Intelligence (40 par seconde au maximum) et un quart des dégâts de votre bâton, le tout augmenté par votre bonus de soin. Il ne s'épuise jamais. Sa dernière amélioration, Baume, arrête aussi les saignements.", "name": "Bosquet guérisseur éternel" },
+          "de": { "description": "Lass auf dem gewählten Boden 12 Sekunden lang einen weiten Heilhain wachsen. Du und deine Verbündeten erhaltet darin jede Sekunde 16 Lebenspunkte zurück, plus 1 für je 5 Punkte deiner Intelligenz (höchstens 40 pro Sekunde) und ein Viertel vom Schaden deines Magierstabs, erhöht um deinen Heilungsbonus. Er verbraucht sich nie. Seine letzte Aufwertung, Balsam, stillt auch Blutungen.", "name": "Ewiger Heilhain" }
         },
         "onCast": [ { "run": "more-spells.GroveCast" } ],
         "onHit": [ { "run": "more-spells.ZoneSignature", "cleanses": [ "bleed" ] } ],

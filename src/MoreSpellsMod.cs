@@ -22,6 +22,7 @@ public sealed class MoreSpellsMod : Mod
         HealingModifiers.Register(this);
         ControlSpells.Register(this);
         SupportSpells.Register(this);
+        HealTooltip.Register(this);
         Resurrection.Register(this);
         DamageSpells.Register(this);
         CoreSpells.Register(this);

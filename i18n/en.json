@@ -62,5 +62,7 @@
   "menu/healing": "Healing",
   "menu/martial": "Martial",
   "menu/necromancy": "Necromancy",
-  "menu/transmutation": "Transmutation"
+  "menu/transmutation": "Transmutation",
+  "tooltip/heal-now": "Heals {0} now: {1} + {2} from your staff, healing bonus x{3}.",
+  "tooltip/grove-now": "Heals {0} each second now: {1} + {2} from your Intelligence and staff, healing bonus x{3}."
 }
