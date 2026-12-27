@@ -359,32 +359,50 @@ public static class SupportSpells
     /// <param name="Staff">The power of their staff (<see cref="StaffPowerOf"/>).</param>
     /// <param name="Healing">Their HealingMod; null when it can't be read.</param>
     /// <param name="Intelligence">Their Intelligence, for Healing Grove; 0 when it can't be read.</param>
-    internal readonly record struct Caster(int Staff, double? Healing, double Intelligence);
+    internal readonly record struct Caster(int Staff, double? Healing, double Intelligence)
+    {
+        /// <summary>What a heal is multiplied by: a HealingMod below 1 takes nothing away (<see cref="HealingBonus"/>).</summary>
+        internal double Bonus => Math.Max(1, Healing ?? 1);
+    }
 
     /// <summary>Tick thread. What <paramref name="caster"/> brings to a heal now. Each part is read by itself: one that can't be read here
     /// is left out (and named once in the log), and the others still count.</summary>
-    internal static Caster CasterOf(EntityId caster) => new(
-        Part("the staff", () => StaffPowerOf(caster)),
-        Part("the healing bonus", () => AttributeValues.Read(caster, GameAttributes.HealingMod)?.Value),
-        Part("Intelligence", () => AttributeValues.Read(caster, GameAttributes.Intelligence)?.Value ?? 0));
+    /// <param name="caster">Who casts.</param>
+    /// <param name="heal">True for a heal, which goes by the staff they had a moment ago when they put it away. False to only look (the
+    /// tooltip): the staff they have now, and nothing is remembered.</param>
+    internal static Caster CasterOf(EntityId caster, bool heal = true)
+    {
+        var staff = 0;
+        try { staff = heal ? StaffPowerOf(caster) : StaffNow(caster) ?? 0; }
+        catch (Exception ex) { CantRead("the staff", ex.Message); }
+        return new(staff, Attribute(caster, GameAttributes.HealingMod, "the healing bonus"),
+            Attribute(caster, GameAttributes.Intelligence, "Intelligence") ?? 0);
+    }
+
+    // Null: the caster is gone or has no such attribute, or attributes can't be read here. Kiln says the last without an exception.
+    private static double? Attribute(EntityId caster, AttributeId attribute, string what)
+    {
+        try
+        {
+            if (AttributeValues.Read(caster, attribute) is { } read) return read.Value;
+            if (!AttributeValues.Available) CantRead(what, AttributeValues.Status.Detail);
+        }
+        catch (Exception ex) { CantRead(what, ex.Message); }
+        return null;
+    }
 
     private static readonly HashSet<string> Unread = [];
 
-    private static T? Part<T>(string what, Func<T> read)
+    private static void CantRead(string what, string why)
     {
-        try { return read(); }
-        catch (Exception ex)
-        {
-            if (Unread.Add(what)) _log?.Warn($"more-spells: heals don't grow with {what}, it can't be read here: {ex.Message}");
-            return default;
-        }
+        if (Unread.Add(what)) _log?.Warn($"more-spells: heals don't grow with {what}, it can't be read here: {why}");
     }
 
     // Healing Grove's bonuses: the caster's Intelligence and staff now, and their healing bonus on the tick's whole heal.
     private static void GroveBonusHeal(EntityId caster, EntityId target)
     {
         var from = CasterOf(caster);
-        var extra = GroveExtra(from.Intelligence, from.Staff, from.Healing ?? 1);
+        var extra = GroveExtra(from.Intelligence, from.Staff, from.Bonus);
         SayHeal("Healing Grove", caster, target, GroveHealBase, from, extra, AddHeal(target, extra), ref _grovesSaid);
     }
 
@@ -392,7 +410,7 @@ public static class SupportSpells
     private static void SpellBonusHeal(EntityId caster, EntityId target, int heal)
     {
         var from = CasterOf(caster);
-        var extra = SpellExtra(heal, from.Staff, from.Healing ?? 1);
+        var extra = SpellExtra(heal, from.Staff, from.Bonus);
         SayHeal("a healing spell", caster, target, heal, from, extra, AddHeal(target, extra), ref _healsSaid);
     }
 
@@ -417,19 +435,23 @@ public static class SupportSpells
     private static readonly Dictionary<EntityId, (int Power, long At)> Staffs = new();
     private const long StaffMemoryMs = 15_000;
 
-    /// <summary>Tick thread. The power of the caster's staff, the damage its tooltip shows at its level: the staff in hand, else the one in
-    /// their ranged slot, else the one seen up to 15 s ago, else 0 (no staff, or no player).</summary>
+    /// <summary>Tick thread. The power of the caster's staff, the damage its tooltip shows at its level: the staff they have
+    /// (<see cref="StaffNow"/>), else the one seen up to 15 s ago, else 0 (no staff, or no player).</summary>
     internal static int StaffPowerOf(EntityId caster)
     {
         if (!caster.IsPlayer) return 0;
         var now = Now;
-        if ((PowerOf(Items.Held(caster)) ?? PowerOf(Items.Equipped(caster, EquipmentSlot.RangedWeapon))) is { } power)
+        if (StaffNow(caster) is { } power)
         {
             Staffs[caster] = (power, now);
             return power;
         }
         return Staffs.TryGetValue(caster, out var last) && now - last.At <= StaffMemoryMs ? last.Power : 0;
     }
+
+    // The power of the staff in a player's hand, else of the one in their ranged slot; null: neither is a staff, or no player.
+    private static int? StaffNow(EntityId caster) =>
+        caster.IsPlayer ? PowerOf(Items.Held(caster)) ?? PowerOf(Items.Equipped(caster, EquipmentSlot.RangedWeapon)) : null;
 
     // The power of a staff at its own level; null: not a staff.
     private static int? PowerOf(ItemInstanceRef item)

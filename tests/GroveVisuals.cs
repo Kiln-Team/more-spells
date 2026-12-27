@@ -128,6 +128,7 @@ internal static class GroveVisuals
                      ("healing-word", 38, 1.15, 0, 113, "Heals 113 now: 60 + 38 from your staff, healing bonus x1.15."),
                      ("healing-word", 0, 1, 400, 60, "Heals 60 now: 60 + 0 from your staff, healing bonus x1."),
                      ("mass-cure-wounds", 38, null, 0, 218, "Heals 218 now: 180 + 38 from your staff, healing bonus x1."),
+                     ("mass-healing-word", 23, 0.5, 0, 113, "Heals 113 now: 90 + 23 from your staff, healing bonus x1."),     // takes nothing away
                      ("healing-grove", 38, 1.15, 120, 56, "Heals 56 each second now: 16 + 33 from your Intelligence and staff, healing bonus x1.15."),
                  })
         {
@@ -138,6 +139,9 @@ internal static class GroveVisuals
                 : MoreSpells.SupportSpells.SpellExtra(spell.Heal, staff, healing ?? 1));
             if (most != now) throw new InvalidDataException($"{name} heals {most}, its tooltip says {now}");
         }
+        foreach (var (language, said) in new[] { ("fr", "x2,92."), ("de", "x2,92.") })
+            if (MoreSpells.HealTooltip.Line(language, spells[0], new MoreSpells.SupportSpells.Caster(23, 2.92, 0)) is var line && (!line.Contains("242") || !line.EndsWith(said)))
+                throw new InvalidDataException($"The {language} tooltip reads: {line}");
     }
 
     private static double[] Constants(JsonElement p)

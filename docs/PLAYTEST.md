@@ -13,7 +13,8 @@ Keep the health bar, status icons and the target in frame. A second before relea
 1. **Light.** Cast it at night in the open and in a cave. The light should hang over the left shoulder, reach three times as far as before
    (24 m, faint at the end) and not dazzle on a wall beside you. Stand still for half a minute: it should not go dark or flash.
 2. **The healing tooltips.** In your own world, read Healing Word's tooltip with a staff, without one, with healer gear on and with a level of
-   Healer. The line "Heals ... now" should change within a second. Cast it with missing health: the health you get back should be that number.
+   Healer. The line "Heals ... now" should change within a second. Select the spell and cast it with missing health: the health you get back
+   should be that number (an Eternal's own Healer enhancement counts only while it is selected).
    A player who joined a server doesn't have the line.
 3. **Bless on a summon.** Cast Conjure Animals, then Bless within 10 m of the wolves. Golden motes should drift around both for a minute, and
    the numbers of their bites should be a tenth higher. A companion from one of the game's own skills or gems should glow as well.

@@ -26,8 +26,8 @@ keep their item IDs.
   longer goes dark for a moment every twelve seconds.
 - **The healing spells say what they heal for you.** The descriptions of Healing Word, Mass Healing Word, Mass Cure Wounds and Healing Grove
   can only name the number before your staff and your healing bonus, so they read the same whatever you wear. In single player, or when you
-  host, their tooltips now have a line with the real one: "Heals 242 now: 60 + 23 from your staff, healing bonus x2.92." Players who join
-  a server see the description only.
+  host, their tooltips now have a line with the real one: "Heals 242 now: 60 + 23 from your staff, healing bonus x2.92." An Eternal's own
+  Healer enhancement counts while that spell is selected. Players who join a server see the description only.
 - **What counts for the healing bonus:** the Healer skill (15% a level) and healer gear. A tier 4 healer chest alone nearly doubles a heal.
   Measured on a server with lab bots; the heals themselves are as in 0.3.8.
 - If the game can't tell the mod one of the three (staff, healing bonus, Intelligence), the other two still count, and `kiln.log` says which

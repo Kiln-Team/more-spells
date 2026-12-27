@@ -117,7 +117,7 @@ Metres at `size` 1.
 | Left on the ground, 6 to 10 s | `ground-scorch` · `ground-frost` · `ground-spikes` · `ground-pool` a dark puddle, drops leave rings of light · `ground-crack` · `ground-bloom` stalks come up in a breath of light and open points of light · `ground-thorns` |
 | Places | `sigil` 5 m · `volume-flame` · `volume-void` |
 | On somebody | `aura-motes` · `aura-flame` · `aura-spark` · `aura-wind` bands of dust and bright threads run round · `aura-veil` · `aura-drip` runs down in threads, splashes at the feet · `heal-bloom` · `mark` |
-| Things | `orb-sun` · `lamp` a small steady light · `slash` an arc that hangs in the air |
+| Things | `orb-sun` · `lamp` a small steady light, `lamp-far` the same for somebody to see by · `slash` an arc that hangs in the air |
 
 ## More pieces
 
@@ -303,7 +303,7 @@ Made from `recipes.json` by `tools/looks.py --table --write`. Factors are left o
 | feather-fall | everyday | cast-gale |  |  | cast-dawn, aura-feathers |  | aura-feathers, aura-motes |  |
 | haste | everyday | cast-gale |  |  | blast-thunder, slash ×3 |  | aura-wind, slash ×2 |  |
 | fly | everyday | cast-gale |  |  | wave-dust, cone-breath |  | aura-wind ×3, aura-motes |  |
-| light | everyday | cast-dawn |  |  |  |  | lamp, aura-motes |  |
+| light | everyday | cast-dawn |  |  |  |  | lamp-far, aura-motes |  |
 | fire-breath | strong | cast-ember |  | cone-flame ×2 | hit-flame | ground-scorch, volume-flame | aura-flame |  |
 | ice-beam | everyday | cast-frost | beam-hold, beam-lattice |  | hit-frost, beam-lattice ×2 | ground-frost, ground-spikes, blast-frost |  |  |
 | meteor | strong | cast-ember | bolt-flame, orb-sun |  |  | blast-fire, hit-grit, ground-scorch |  |  |
