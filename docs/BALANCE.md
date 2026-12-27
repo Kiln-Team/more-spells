@@ -4,8 +4,8 @@ This pass covers the progression spells (66 in 0.2.1, 73 since 0.3.0) and their 
 
 ## 0.3.9: Light, and what the healing bonus is made of
 
-- **Light** reaches 24 m (8 before) with 14 of brightness (3 before): what it gave at 4 and 6 m it gives at about 10 and 16. A torch of the
-  game's reaches 45 m. Mana and time are as before.
+- **Light** reaches 24 m (8 before) with 14 of brightness (3 before): what it gave at 4 and 6 m it gives at about 10 and 16.
+  Mana and time are as before.
 - **Bless on creatures.** A creature has none of the melee, ranged and magic damage stats Bless raises, all its hits go by one of its own
   (DamageMod: 0.3 for a conjured wolf). So only the 20% less damage taken reached it (measured: a cut hit of 20 did 16, a fire hit 19
   instead of 24). A creature now gets 10% on its own stat as well. Fortune's critical chance still does nothing for creatures.
