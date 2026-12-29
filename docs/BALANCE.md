@@ -1,4 +1,4 @@
-# Mana and damage in 0.2.1 to 0.3.9
+# Mana and damage in 0.2.1 to 0.3.10
 
 This pass covers the progression spells (66 in 0.2.1, 73 since 0.3.0) and their Eternal versions. It keeps the recipes, drops, item levels, cast times and signature unlocks of 0.2.0. Orbital Strike remains a free Creative experiment outside progression.
 
@@ -125,11 +125,12 @@ charge. **Old → new**; pairs are charge / Eternal.
   - Spike Growth: thorns, pierce.
 - **How elites are treated:** like ordinary foes. Their larger health already reaches the cap sooner. Bosses get their own lower cap.
   A target whose rank is unknown (a dummy, a prop) gets the smallest cap, which is Kiln's rule.
-- **Healing Grove's Intelligence scale:** 1 health a second for every 5 points, at most +24. The bonus comes from C#: the
-  `GroveHeal` native adds a `Combat.Heal` on the tick thread. Kiln's block `heal` is a flat number.
+- **Healing Grove's Intelligence scale:** 1 health a second for every 5 points, at most +24. The bonus comes from C#: Kiln's
+  block `heal` is a flat number. Since 0.3.10 the `GroveHeal` native makes the whole heal, own part and bonus in one piece
+  (`src/Impacts/ShownHeal.cs`), so the game's number over the healed player is all of it.
 - **The caster's staff and healing bonus:** the game multiplies its own spells' heals by the caster's HealingMod (the Healer skill, gear). A
-  block's `heal` reads nothing of the caster, so Healing Word, Mass Healing Word, Mass Cure Wounds and Healing Grove add the difference the
-  same way.
+  block's `heal` reads nothing of the caster, so the mod works it out for Healing Word, Mass Healing Word, Mass Cure Wounds and Healing Grove
+  the same way.
   - Since 0.3.5 the staff's power (the damage its tooltip shows: 5 at level 1, 14 at 12, 23 at 25, 38 at 45, 42 at 50 for a plain staff) is
     added first, once for each heal, as it is once in a damage spell's hit. Healing Grove heals twelve times, so each second takes a quarter
     of it, rounded down. The healing bonus counts on the whole.

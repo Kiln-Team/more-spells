@@ -8,6 +8,12 @@ Keep the health bar, status icons and the target in frame. A second before relea
 
 **Use a disposable world for terrain spells.** Shape Earth, Disintegrate, Earthquake and Orbital Strike can remove ground. Try heals with missing health and bring an ally if available. If a target is missing, move on. A skipped cast is easy to revisit.
 
+## 0.3.10 checks
+
+**The numbers of the heals.** With missing health and a staff in hand, cast Healing Word, then Healing Grove. Each heal should show one number
+over the healed player, and it should be the one the spell's tooltip names ("Heals 83 now"), not 60 or 16. On a server, the healed player and
+the caster should see the same number.
+
 ## 0.3.9 checks
 
 1. **Light.** Cast it at night in the open and in a cave. The light should hang over the left shoulder, reach three times as far as before
@@ -69,7 +75,7 @@ only the game can show.
    - Cast it with low Intelligence, then with high Intelligence (gear or the skill tree), on a hurt ally standing near the 8 m edge.
    - Both casts should heal 16 a second. The high-Intelligence cast should add more on top, up to 40 a second in all.
    - A healing bonus (the Healer skill, gear) comes on top of both: 15% for each level of Healer.
-   - The extra heal may show no number of its own: it is a silent heal.
+   - The number over the healed player is the whole second, bonuses included (since 0.3.10).
    - The plants should spread to the edge.
    - With a downed ally inside the grove, note whether its heal stands them up. On a server with lab bots it does not: a zone skips players at 0 health.
 5. **Bless and Spirit Guardians.**

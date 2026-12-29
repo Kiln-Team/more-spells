@@ -130,7 +130,7 @@ one hurts creatures.
   what that one did to things until its `gear` damage says `"wood": 0, "stone": 0, "metal": 0`.
 - **What it spares:** crops, plants, trees and ore, the Flame Altar and what the game shields, by the components of the thing's template
   (`PropBreaking.Shields`).
-- **The two programs** are in `src/Impacts/programs/`, as source (`.kimp`) and assembled (`.bin`), with Kiln's `tools/impact/impact.py`:
+- **The mod's own programs** (the prop hits, and `shown_heal`: a heal with its number) are in `src/Impacts/programs/`, as source (`.kimp`) and assembled (`.bin`), with Kiln's `tools/impact/impact.py`:
   `impact.py --natives tools/programs/natives.json asm prop_feel.kimp -o prop_feel.bin`. `tools/programs/prop-hits.py --write` writes the
   source of the second.
 

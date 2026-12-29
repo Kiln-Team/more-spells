@@ -243,7 +243,7 @@ public sealed class SupportTests
         var chain = Assert.NotNull(spell.Delivery as ChainBlock, "Healing Word is a chain");
         Assert.Equal(DeliveryTargets.AllyOrSelf, chain.Targets ?? DeliveryTargets.Enemy, "ally in front, or the caster");
         Assert.Equal(0, chain.Jumps, "it does not jump on");
-        Assert.Equal(60, FirstEffect(chain.Effects, "Healing Word").Heal ?? 0, "60 health");
+        Assert.True(FirstEffect(chain.Effects, "Healing Word").Heal is null, "its native makes the whole heal, in one piece");
         Assert.True(spell.OnCast is null or { Count: 0 }, "nothing extra heals the caster: it is one heal");
         var safeguard = Assert.NotNull(Model<AbilityBlock>("healing-word-safeguard-cast").Delivery as ChainBlock, "its signature finds the same one");
         Assert.Equal(DeliveryTargets.AllyOrSelf, safeguard.Targets ?? DeliveryTargets.Enemy, "the shield goes on whoever was healed");

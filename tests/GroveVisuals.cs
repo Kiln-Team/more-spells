@@ -56,9 +56,7 @@ internal static class GroveVisuals
     {
         var spell = Read("healing").GetProperty("spells").GetProperty("healing-grove");
         var tick = spell.GetProperty("delivery").GetProperty("effects")[0];
-        if (tick.GetProperty("heal").GetInt32() != MoreSpells.SupportSpells.GroveHealBase ||
-            tick.GetProperty("run").GetString() != "more-spells.GroveHeal")
-            throw new InvalidDataException("The grove's tick must run GroveHeal and heal the base the code adds to.");
+        if (tick.GetProperty("run").GetString() != "more-spells.GroveHeal") throw new InvalidDataException("The grove's tick must run GroveHeal.");
         foreach (var (intelligence, bonus) in new[] { (0d, 0), (4.9, 0), (5, 1), (37, 7), (60, 12), (119.9, 23), (120, 24), (400, 24),
                      (-10, 0), (double.NaN, 0) })
             if (MoreSpells.SupportSpells.GroveBonus(intelligence) != bonus)
@@ -71,8 +69,8 @@ internal static class GroveVisuals
                 throw new InvalidDataException($"Healing Grove's text must say '{said}'");
     }
 
-    // The caster's healing bonus (the Healer skill, gear): the healing spells' natives add it to the block's flat heal, so each must name
-    // its own native and the code must know the block's number.
+    // The caster's healing bonus (the Healer skill, gear). The healing spells' natives make the whole heal, so each must name its own, and a
+    // "heal" of the block's beside it would heal twice and show a second number. The texts say the native's number.
     public static void HealingBonus()
     {
         var spells = Read("healing").GetProperty("spells");
@@ -81,9 +79,13 @@ internal static class GroveVisuals
                      ("mass-cure-wounds", "MassCureHeal", MoreSpells.SupportSpells.MassCureHeal),
                      ("healing-grove", "GroveHeal", MoreSpells.SupportSpells.GroveHealBase) })
         {
-            var effect = spells.GetProperty(name).GetProperty("delivery").GetProperty("effects")[0];
-            if (effect.GetProperty("heal").GetInt32() != heal || effect.GetProperty("run").GetString() != $"more-spells.{run}")
-                throw new InvalidDataException($"{name} must heal {heal} and run more-spells.{run}");
+            var spell = spells.GetProperty(name);
+            var effects = spell.GetProperty("delivery").GetProperty("effects").EnumerateArray().ToArray();
+            if (effects[0].GetProperty("run").GetString() != $"more-spells.{run}" || effects.Any(e => e.TryGetProperty("heal", out _)))
+                throw new InvalidDataException($"{name} must run more-spells.{run}, which makes the whole heal, and have no heal of its own");
+            foreach (var text in new[] { spell, spell.GetProperty("eternal") })
+                if (!text.GetProperty("description").GetString()!.Contains($" {heal} health"))
+                    throw new InvalidDataException($"{name}'s text must say {heal} health");
         }
         foreach (var (healing, heal, more) in new[] { (1d, 60, 0), (0d, 60, 0), (0.5, 60, 0), (1.15, 60, 9), (1.3, 90, 27), (1.45, 180, 81),
                      (1.15, 16, 2), (1.45, 40, 18), (1.15, 0, 0), (double.NaN, 60, 0), (double.PositiveInfinity, 60, 1_000_000) })
@@ -106,8 +108,8 @@ internal static class GroveVisuals
         // the first heals of a session are in the log: what a report is read by
         foreach (var (healing, said) in new (double?, string)[] { (1.45, "healing bonus x1.45)"), (1, "healing bonus x1)"), (null, "healing bonus not readable)") })
         {
-            var line = MoreSpells.SupportSpells.HealLine("a healing spell", new Kiln.EntityId(16), new Kiln.EntityId(17), 60, 38, healing, 53, 40);
-            if (!line.Contains(" of 60 on ") || !line.Contains(" adds 53 (staff 38, " + said) || !line.EndsWith(", 40 of it taken in"))
+            var line = MoreSpells.SupportSpells.HealLine("a healing spell", new Kiln.EntityId(16), new Kiln.EntityId(17), 60, 38, healing, 53);
+            if (!line.Contains(" of 60 on ") || !line.Contains(" adds 53 (staff 38, " + said) || !line.EndsWith(", 113 in all"))
                 throw new InvalidDataException($"The log line of a heal reads: {line}");
         }
         var spells = Read("healing").GetProperty("spells");
@@ -117,7 +119,7 @@ internal static class GroveVisuals
                     throw new InvalidDataException($"{name}'s text must say that the staff and the healing bonus count");
     }
 
-    // The tooltip's line of what a healing spell heals now (0.3.9): the block's number and what SupportSpells adds, the same sums.
+    // The tooltip's line of what a healing spell heals now (0.3.9): the spell's number and what the caster adds, the same sums as the heal.
     public static void HealTooltips()
     {
         var spells = MoreSpells.HealTooltip.Spells;

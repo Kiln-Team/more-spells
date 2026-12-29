@@ -16,7 +16,7 @@ namespace MoreSpells;
 /// </summary>
 internal static class HealTooltip
 {
-    /// <summary>A healing spell: its block, its block's own "heal", and whether that is a second of a grove.</summary>
+    /// <summary>A healing spell: its block, its heal before what the caster adds, and whether that is a second of a grove.</summary>
     internal readonly record struct Spell(string Name, int Heal, bool Grove = false);
 
     internal static readonly Spell[] Spells =

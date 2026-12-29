@@ -121,12 +121,14 @@ internal static class PropChecks
     public static void TheProgramsAreAssembled()
     {
         const string At = "src/Impacts/programs/";
-        foreach (var (name, guid) in new[] { ("prop_hits", PropBreaking.HitProgram), ("prop_feel", PropBreaking.FeelProgram) })
+        foreach (var (name, guid) in new[] { ("prop_hits", PropBreaking.HitProgram), ("prop_feel", PropBreaking.FeelProgram), ("shown_heal", ShownHeal.Program) })
         {
             Check(File.ReadAllText(At + name + ".kimp").Contains($"\nprogram {guid}\n"), $"{name}.kimp: its GUID");
             Check(File.ReadAllBytes(At + name + ".bin").AsSpan().SequenceEqual(PropBreaking.Read(name + ".bin")), $"{name}.bin is what the mod carries");
         }
         var hits = File.ReadAllText(At + "prop_hits.kimp");
         Check(hits.Contains($"$Target{PropBreaking.Slots - 1}::value ") && !hits.Contains($"$Target{PropBreaking.Slots}::value"), "prop_hits.kimp has as many slots as the code fills");
+        var heal = File.ReadAllText(At + "shown_heal.kimp");
+        Check(heal.Contains("var $Target::value ") && heal.Contains("var $Heal::amount "), "shown_heal.kimp has what the code sets");
     }
 }

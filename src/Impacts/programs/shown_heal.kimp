@@ -1,0 +1,28 @@
+.kimp 1
+; More Spells: one heal of a healing spell, in one piece (src/Impacts/ShownHeal.cs). The game shows a number over whoever a program's
+; changeAttributeValue heals. A block's "heal" can only be a flat number, and what C# adds with Combat.Heal is silent, so the number said 16
+; while 40 went in. This makes the same call as the block's "heal", with the whole amount. Run with Abilities.RunProgram, Root = the caster,
+; configs "Target::value" and "Heal::amount". Whoever is gone, or has no health left by now, gets nothing: a heal would stand the dead up.
+; Assemble with Kiln's tools/impact and commit the .bin beside it. Its GUID never changes.
+program 6d6f7265-7370-656c-8c73-000000000003
+stack 256
+streams none
+
+var $Target::value   ecs.EntityId
+var $Heal::amount    sint32
+var $health          AttributeReference = 61f22138-a061-4b3f-a15e-35953e731112   ; Health
+var $add             impact_nodes.ValuesMathOperator = Add
+var $now             sint32
+var $old             sint32
+
+code:
+        ecall fetchOptionalAttribute($now, $health, $Target::value)
+        brf end
+        gload $now
+        iconst1
+        ilt
+        brt end
+        ecall changeAttributeValue($health, $add, $old, $Target::value, _, $Heal::amount)
+        pop
+end:    dself
+        halt

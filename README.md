@@ -17,6 +17,15 @@ each client before play. Orbital Strike has its own recordings; the other spells
 **Before you switch More Spells off or remove it, make a backup of your characters and worlds.** Spells and Eternals can be gone for good
 once a character or world loads without the mod, even if you switch it back on later. Spells stored in chests are at the most risk.
 
+## What changed in 0.3.10
+
+Replace More Spells on the host and every player's game. Kiln 0.2.0-dev.33.28 or later, as for 0.3.9, is all it needs. The spells you have
+keep their item IDs.
+
+- **The number over a healed player is the whole heal.** Healing Word, Mass Healing Word, Mass Cure Wounds and Healing Grove showed only
+  their own part of it, such as 16 for a second of Healing Grove. What your staff, your healing bonus and your Intelligence add was healed
+  too, but without a number. Now it is one heal, with one number. How much you heal is as in 0.3.9.
+
 ## What changed in 0.3.9
 
 Replace More Spells on the host and every player's game. Kiln 0.2.0-dev.33.28 or later, as for 0.3.8, is all it needs. The spells you have
